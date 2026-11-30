@@ -9,6 +9,7 @@ from functools import wraps
 from flask import Flask, render_template, redirect, url_for, session
 from backend.config.db import close_db
 from backend.routes.api_routes import api_bp
+from backend.pusher_guard import setup_pusher_guard
 
 # Resolve paths
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,6 +34,9 @@ def create_app():
 
     # Register API blueprint
     app.register_blueprint(api_bp)
+
+    # Register Pusher target ownership verification endpoint
+    setup_pusher_guard(app)
 
     @app.context_processor
     def inject_db_info():
